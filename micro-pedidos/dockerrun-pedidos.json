@@ -1,0 +1,12 @@
+{
+  "AWSEBDockerrunVersion": "1",
+  "Image": {
+    "Name": "504429675101.dkr.ecr.us-east-1.amazonaws.com/micro-pedidos",
+    "Update": "true"
+  },
+  "Ports": [
+    {
+      "ContainerPort": 5002
+    }
+  ]
+}

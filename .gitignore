@@ -1,0 +1,14 @@
+# Archivos compilados de Python (basura temporal)
+__pycache__/
+*.pyc
+
+# Entornos virtuales (si usaras uno localmente)
+venv/
+env/
+
+# Datos de la base de datos (¡MUY IMPORTANTE!)
+# No queremos subir tu "disco duro" virtual a internet
+postgres_data/
+
+# Variables de entorno o secretos (opcional por ahora, pero buena práctica)
+.env

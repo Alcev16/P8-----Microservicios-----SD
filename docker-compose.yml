@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # --- SERVICIO 1: PRODUCTOS ---
+  servicio-productos:
+    build: ./micro-productos
+    ports:
+      - "5001:5001"
+    container_name: contenedor-productos
+
+  # --- SERVICIO 2: PEDIDOS ---
+  servicio-pedidos:
+    build: ./micro-pedidos
+    ports:
+      - "5002:5002"
+    container_name: contenedor-pedidos
+    depends_on:
+      - servicio-productos
+      - db   # <--- AHORA DEPENDE DE QUE EXISTA LA BASE DE DATOS
+    environment:
+      # Le decimos a Python dónde está la base de datos
+      - DATABASE_URL=postgresql://usuario_clase:password_secreto@db:5432/tienda_db
+
+  # --- SERVICIO 3: BASE DE DATOS (NUEVO) ---
+  db:
+    image: postgres:13
+    container_name: contenedor-postgres
+    environment:
+      POSTGRES_USER: usuario_clase
+      POSTGRES_PASSWORD: password_secreto
+      POSTGRES_DB: tienda_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+# Esto crea un "disco duro virtual" para que los datos sobrevivan aunque apagues Docker
+volumes:
+  postgres_data:
